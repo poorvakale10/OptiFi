@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-opti-bg: #0A0A0F;
+  --color-opti-surface: #111118;
+  --color-opti-accent-violet: #7C3AED;
+  --color-opti-accent-cyan: #06B6D4;
+  --color-opti-text-primary: #ffffff;
+  --color-opti-text-secondary: #94A3B8;
+  --color-opti-border: rgba(255, 255, 255, 0.08);
+
+  --font-sans: var(--font-inter);
+}
+
+@layer base {
+  :root {
+    --background: #0A0A0F;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.glass-card {
+  background: rgba(17, 17, 24, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #7C3AED, #06B6D4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pulse-ring {
+  box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7);
+  animation: pulse-ring 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+@keyframes pulse-ring {
+  to {
+    box-shadow: 0 0 0 15px rgba(124, 58, 237, 0);
+  }
+}
